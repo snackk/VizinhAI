@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "firebase": "^13.4.0",
-    "i18next": "^23.10.0",
+    "i18next": "^27.2.10",
     "jspdf": "^2.5.1",
     "lucide-react": "^1.77.0",
     "react": "^19.3.1",
