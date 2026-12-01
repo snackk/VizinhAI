@@ -103,7 +103,7 @@ npm run emulators
 VITE_USE_FIREBASE_EMULATORS=true npm run dev
 ```
 
-- O login com Google é simulado pelo próprio emulador de Auth: ao entrar, abre-se uma janela onde se escolhe/cria uma conta de teste (sem contactar a Google).
+- O login é por email/password; cria um utilizador de teste diretamente no emulador de Auth (UI em `http://localhost:4001/auth`, "Add user", ou via REST/`firebase-admin` apontado a `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9199`) e entra normalmente com esse email/password.
 - Os dados ficam apenas em memória do emulador — reiniciar os emuladores limpa tudo.
 - As regras usadas pelos emuladores (`firestore.rules` / `storage.rules`) são permissivas de propósito (qualquer utilizador autenticado), pensadas só para testes locais — não são as regras do projeto real em produção.
 - Este passo é opcional: sem `VITE_USE_FIREBASE_EMULATORS=true`, `npm run dev` continua a ligar-se ao Firebase configurado em `VITE_FIREBASE_CONFIG` normalmente.
