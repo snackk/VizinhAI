@@ -78,6 +78,27 @@
 |-----------------------|-----------------------------------------------------------------------------|
 | `VITE_FIREBASE_CONFIG`| JSON string with full Firebase config (apiKey, authDomain, projectId, etc.) |
 | `VITE_APP_ID`         | Optional app identifier, defaults to `"vizinhai-app"`                       |
+| `VITE_USE_FIREBASE_EMULATORS`| `true` to connect to the local Firebase Emulator Suite instead of the real project. See "Local Testing with Firebase Emulators" below. |
+
+---
+
+## Local Testing with Firebase Emulators
+
+The project already ships emulator config (`firebase.json`, `firestore.rules`, `storage.rules`, `.firebaserc` with `demo-vizinhai` as the project id), so changes can be validated end-to-end — Auth, Firestore, Storage — without touching production data or needing real Firebase credentials.
+
+```bash
+# Terminal 1 — start the local emulators (UI at http://localhost:4001)
+npm run emulators
+
+# Terminal 2 — start the app wired to the emulators
+VITE_USE_FIREBASE_EMULATORS=true npm run dev
+```
+
+- Auth here is email/password (`LoginScreen.jsx` uses `signInWithEmailAndPassword`, not a Google popup), so there's no popup/redirect relay to worry about — create a test user directly against the Auth emulator (`http://127.0.0.1:9199`) either from its Emulator UI (`http://localhost:4001/auth`, "Add user") or via the REST API / `firebase-admin` pointed at `FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9199`, then log in with that email/password like any other user.
+- Data lives only in the emulators' memory — restarting them wipes everything.
+- `firestore.rules` / `storage.rules` as committed are intentionally permissive (any authenticated user) for local testing only — they are **not** the production rules.
+- This is opt-in: without `VITE_USE_FIREBASE_EMULATORS=true`, `npm run dev` connects to the real project from `VITE_FIREBASE_CONFIG` as usual.
+- Note: the README's "Testar localmente com o Mock Firebase" section currently says Google sign-in is simulated by the emulator — that's stale/incorrect for this app, which only has email/password auth wired up (`signInWithEmailAndPassword`). Worth fixing there too.
 
 ---
 
@@ -244,6 +265,7 @@
 | `npm run dev`   | Start Vite dev server    |
 | `npm run build` | Production build to dist |
 | `npm run preview`| Preview production build |
+| `npm run emulators`| Start the Firebase Local Emulator Suite (Auth + Firestore + Storage), UI at `localhost:4001` |
 
 ---
 
